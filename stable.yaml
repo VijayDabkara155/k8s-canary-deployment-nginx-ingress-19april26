@@ -1,0 +1,22 @@
+# stable-deploy.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-stable
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myapp
+      version: stable
+  template:
+    metadata:
+      labels:
+        app: myapp
+        version: stable
+    spec:
+      containers:
+      - name: containername1
+        image: nginx:latest
+        ports:
+        - containerPort: 80
